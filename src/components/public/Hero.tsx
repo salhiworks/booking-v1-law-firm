@@ -79,7 +79,7 @@ export function Hero() {
                           href={mapsHref(address)}
                           target="_blank"
                           rel="noreferrer"
-                          className="mt-1 flex min-h-[36px] items-center text-[15px] font-semibold text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
+                          className="mt-1 flex min-h-[44px] items-center text-[15px] font-semibold text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
                         >
                           Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
                         </a>
@@ -90,7 +90,7 @@ export function Hero() {
                     <div className="border-b border-line py-4">
                       <dt className="smallcaps text-[12px] text-ink-muted">Telephone</dt>
                       <dd className="mt-1">
-                        <a href={telHref(phone)} className="tnum inline-flex min-h-[32px] items-center text-[18px] text-ink hover:text-primary">
+                        <a href={telHref(phone)} className="tnum inline-flex min-h-[44px] items-center text-[18px] text-ink hover:text-primary">
                           {phone}
                         </a>
                       </dd>

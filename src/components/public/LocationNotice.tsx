@@ -74,7 +74,7 @@ export function LocationNotice() {
                         href={mapsHref(address)}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-1 inline-flex min-h-[40px] items-center font-semibold text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
+                        className="mt-1 inline-flex min-h-[44px] items-center font-semibold text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
                       >
                         Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
                       </a>
@@ -85,7 +85,7 @@ export function LocationNotice() {
                   <div className="border-b border-line py-4">
                     <dt className="smallcaps text-[12px] text-ink-muted">Telephone</dt>
                     <dd className="mt-1">
-                      <a href={telHref(phone)} className="tnum inline-flex min-h-[36px] items-center text-[18px] text-ink hover:text-primary">
+                      <a href={telHref(phone)} className="tnum inline-flex min-h-[44px] items-center text-[18px] text-ink hover:text-primary">
                         {phone}
                       </a>
                     </dd>
@@ -95,7 +95,7 @@ export function LocationNotice() {
                   <div className="py-4">
                     <dt className="smallcaps text-[12px] text-ink-muted">Email</dt>
                     <dd className="mt-1 min-w-0">
-                      <a href={`mailto:${email}`} className="inline-flex min-h-[36px] items-center break-all text-[18px] text-ink hover:text-primary">
+                      <a href={`mailto:${email}`} className="inline-flex min-h-[44px] items-center break-all text-[18px] text-ink hover:text-primary">
                         {email}
                       </a>
                     </dd>

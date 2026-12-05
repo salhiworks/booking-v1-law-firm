@@ -13,7 +13,7 @@ export const STATUS_LABEL = (s: AppointmentStatus) => STYLE[s]?.label ?? s
 export function StatusBadge({ status }: { status: AppointmentStatus }) {
   const s = STYLE[status] ?? STYLE.pending
   return (
-    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[13px] font-bold ${s.cls}`}>
+    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[2px] px-2.5 py-1 text-[13px] font-bold ${s.cls}`}>
       <span className={`h-1.5 w-1.5 rounded-full ${s.dot}`} aria-hidden="true" />
       {s.label}
     </span>

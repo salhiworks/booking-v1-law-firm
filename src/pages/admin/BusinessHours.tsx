@@ -120,9 +120,9 @@ export default function BusinessHours() {
           {rows.map((r) => {
             const day = WEEKDAYS[r.weekday]
             return (
-              <li key={r.weekday} className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-[180px_1fr] sm:items-center sm:p-5">
+              <li key={r.weekday} className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-x-8 sm:p-5">
                 <div className="flex items-center justify-between gap-3 sm:justify-start">
-                  <span className="font-display text-[17px] font-medium" id={`bh-day-${r.weekday}`}>
+                  <span className="font-display text-[17px] sm:w-[7.5rem]" id={`bh-day-${r.weekday}`}>
                     {day}
                   </span>
                   <button
@@ -180,7 +180,7 @@ export default function BusinessHours() {
                     )}
                   </div>
                 ) : (
-                  <p className="text-[15px] text-ink-muted">Closed — no online requests on {day}s.</p>
+                  <p className="text-[15px] text-ink-muted">No online requests on {day}s.</p>
                 )}
               </li>
             )

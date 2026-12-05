@@ -49,7 +49,10 @@ export function Booking() {
   const [notice, setNotice] = useState<string | null>(null)
   const [receipt, setReceipt] = useState<Receipt | null>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const cardRef = useRef<HTMLDivElement>(null)
   const moveFocus = useRef(false)
+  // Set only by the visitor's own step changes (Continue, Back, Request): bring the new step into view.
+  const scrollToStep = useRef(false)
 
   const service = services.find((s) => s.id === serviceId) ?? null
 
@@ -112,12 +115,18 @@ export function Booking() {
   useEffect(() => {
     if (moveFocus.current) {
       moveFocus.current = false
+      if (scrollToStep.current) {
+        scrollToStep.current = false
+        const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+        cardRef.current?.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
+      }
       headingRef.current?.focus({ preventScroll: true })
     }
   }, [step])
 
   const go = (s: Step) => {
     moveFocus.current = true
+    scrollToStep.current = true
     setStep(s)
   }
 
@@ -237,7 +246,7 @@ export function Booking() {
           </div>
         ) : (
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="border border-rule bg-paper p-5 sm:p-8 lg:col-span-8">
+            <div ref={cardRef} className="scroll-mt-24 border border-rule bg-paper p-5 sm:p-8 lg:col-span-8">
               {step !== 'done' && (
                 <ol className="mb-8 grid grid-cols-3 gap-2" aria-label="Booking steps">
                   {STEPS.map(({ n, label }) => {
@@ -517,7 +526,16 @@ export function Booking() {
 
             <aside className="hidden lg:col-span-4 lg:block" aria-label="Your consultation">
               <div className="sticky top-28">
-                <Summary service={step === 'done' ? null : service} day={day} slot={slot} price={price} />
+                {step === 'done' && receipt ? (
+                  <Summary
+                    service={receipt.service}
+                    day={receipt.date}
+                    slot={{ start: receipt.start, end: receipt.end, label: '' }}
+                    price={formatFee(receipt.service.price)}
+                  />
+                ) : (
+                  <Summary service={service} day={day} slot={slot} price={price} />
+                )}
                 {businessPhone && (
                   <p className="mt-5 px-1 text-[15px] text-ink-muted">
                     Prefer to arrange it by phone?{' '}

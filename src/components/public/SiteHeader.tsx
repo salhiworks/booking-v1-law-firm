@@ -33,7 +33,7 @@ export function SiteHeader() {
       <div className="wrap flex h-[72px] items-center justify-between gap-4">
         <a href="#top" className="flex min-w-0 items-center gap-3">
           <BrandMark name={name} className="h-10 w-10" />
-          <span className="truncate font-display text-[19px] leading-normal text-ink sm:text-[21px]">{display}</span>
+          <span className="min-w-0 font-display text-[18px] leading-[1.15] text-ink [overflow-wrap:break-word] sm:text-[21px]">{display}</span>
         </a>
 
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">

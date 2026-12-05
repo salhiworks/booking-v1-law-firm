@@ -56,7 +56,7 @@ export function Footer() {
                   href={mapsHref(address)}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-[36px] items-center font-semibold text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
+                  className="inline-flex min-h-[44px] items-center font-semibold text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
                 >
                   Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
                 </a>
@@ -65,14 +65,14 @@ export function Footer() {
             <ul className="mt-2 space-y-1 text-[15px]">
               {phone && (
                 <li>
-                  <a href={telHref(phone)} className="tnum inline-flex min-h-[32px] items-center text-ink hover:text-primary">
+                  <a href={telHref(phone)} className="tnum inline-flex min-h-[44px] items-center text-ink hover:text-primary">
                     {phone}
                   </a>
                 </li>
               )}
               {email && (
                 <li>
-                  <a href={`mailto:${email}`} className="inline-flex min-h-[32px] items-center break-all text-ink hover:text-primary">
+                  <a href={`mailto:${email}`} className="inline-flex min-h-[44px] items-center break-all text-ink hover:text-primary">
                     {email}
                   </a>
                 </li>

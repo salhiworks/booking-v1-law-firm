@@ -60,14 +60,14 @@ export default function Appointments() {
       <PageHeader title="Appointments" description="New requests arrive as pending. Only your action confirms one." />
 
       <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex gap-1 rounded-full bg-band p-1" role="group" aria-label="Show">
+        <div className="flex gap-1 rounded-[2px] bg-band p-1" role="group" aria-label="Show">
           {(['upcoming', 'past', 'all'] as When[]).map((w) => (
             <button
               key={w}
               type="button"
               aria-pressed={when === w}
               onClick={() => setWhen(w)}
-              className={`min-h-[40px] flex-1 rounded-full px-4 text-[14px] capitalize transition-colors lg:flex-none ${
+              className={`min-h-[40px] flex-1 rounded-[2px] px-4 text-[14px] capitalize transition-colors lg:flex-none ${
                 when === w ? 'bg-white font-bold text-ink shadow-soft' : 'text-ink-muted hover:text-ink'
               }`}
             >
@@ -98,12 +98,12 @@ export default function Appointments() {
             type="button"
             aria-pressed={status === s}
             onClick={() => setStatusFilter(s)}
-            className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full border px-4 text-[14px] transition-colors ${
+            className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-[2px] border px-4 text-[14px] transition-colors ${
               status === s ? 'border-primary bg-primary text-white' : 'border-line bg-white text-ink hover:border-primary'
             }`}
           >
             {s === 'all' ? 'All' : STATUS_LABEL(s)}
-            <span className={`tnum rounded-full px-1.5 text-[12px] ${status === s ? 'bg-primary-deep text-white' : 'bg-band text-ink-muted'}`}>{counts[s]}</span>
+            <span className={`tnum rounded-[2px] px-1.5 text-[12px] ${status === s ? 'bg-primary-deep text-white' : 'bg-band text-ink-muted'}`}>{counts[s]}</span>
           </button>
         ))}
       </div>
