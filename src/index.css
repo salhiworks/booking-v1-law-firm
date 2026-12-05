@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+    font-feature-settings: 'kern', 'liga';
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-normal text-ink;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+  /* One clear focus style everywhere: never removed without a replacement. */
+  :focus-visible {
+    outline: 2px solid #6B1E2E;
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: #F7F4EC;
+  }
+  ::selection {
+    background: #F1E6E3;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-10;
+  }
+  /* Section labels: letter-spaced small capitals in Franklin. */
+  .eyebrow {
+    @apply font-sans text-[12.5px] font-semibold uppercase tracking-[0.16em] text-ink;
+  }
+  .eyebrow-claret {
+    @apply eyebrow text-primary;
+  }
+  /* Fees, durations, times and dates: Franklin with tabular figures. */
+  .tnum {
+    font-family: 'Libre Franklin', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: 'tnum', 'lnum';
+  }
+  .smallcaps {
+    @apply tnum text-[13px] font-medium uppercase tracking-[0.12em];
+  }
+  /* Newspaper rules: a heavy rule over a fine one. */
+  .rule-double {
+    border-top: 3px solid #161514;
+    position: relative;
+  }
+  .rule-double::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 3px;
+    border-top: 1px solid #161514;
+    margin-top: 2px;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] px-5 font-sans text-[15px] font-semibold tracking-[0.01em] transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-page hover:bg-primary-dark;
+  }
+  .btn-secondary {
+    @apply btn border border-ink/60 bg-transparent text-ink hover:border-primary hover:text-primary;
+  }
+  .btn-quiet {
+    @apply btn px-3 text-primary hover:bg-primary-tint;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-[#7f211b];
+  }
+  /* The text-style "Book …" button of the consultation index. */
+  .btn-text {
+    @apply inline-flex min-h-[44px] items-center gap-2 text-left font-sans text-[15px] font-semibold text-primary underline decoration-primary/35 decoration-1 underline-offset-[5px] transition-colors hover:decoration-primary;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[15px] font-semibold text-ink;
+  }
+  .field-hint {
+    @apply mt-1.5 text-[14px] leading-snug text-ink-muted;
+  }
+  .field-error {
+    @apply mt-1.5 text-[14px] font-semibold leading-snug text-danger;
+  }
+  .input {
+    @apply block min-h-[44px] w-full rounded-[2px] border border-[#A8A399] bg-paper px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-soft transition-colors focus:border-primary focus-visible:outline-offset-0;
+  }
+  .input[aria-invalid='true'] {
+    @apply border-danger;
+  }
+
+  .panel {
+    @apply rounded-[3px] border border-line bg-paper;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-[2px] bg-[#E6E1D6];
+  }
+}
