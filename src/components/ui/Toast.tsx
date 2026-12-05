@@ -34,7 +34,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const item = (t: Toast) => (
     <div
       key={t.id}
-      className={`pointer-events-auto flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-[15px] shadow-lift animate-fade ${
+      className={`pointer-events-auto flex w-full items-start gap-3 rounded-[3px] border px-4 py-3 text-[15px] shadow-lift animate-fade ${
         t.kind === 'success' ? 'border-mint/50 bg-white text-ink' : 'border-danger/30 bg-danger-soft text-danger'
       }`}
     >

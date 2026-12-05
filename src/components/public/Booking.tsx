@@ -262,7 +262,7 @@ export function Booking() {
                         >
                           {complete ? <Check size={16} strokeWidth={2.5} /> : `${toRoman(n)}.`}
                         </span>
-                        <span className={`truncate text-[14px] ${current ? "font-semibold text-ink" : "sr-only text-ink-muted sm:not-sr-only"}`}>
+                        <span className={`sr-only text-[14px] sm:not-sr-only sm:truncate ${current ? "font-semibold text-ink" : "text-ink-muted"}`}>
                           {label}
                           {complete && <span className="sr-only"> (done, go back to change)</span>}
                         </span>
@@ -285,6 +285,11 @@ export function Booking() {
                     )
                   })}
                 </ol>
+              )}
+              {typeof step === 'number' && (
+                <p className="-mt-5 mb-7 text-[14px] font-semibold text-ink sm:hidden" aria-hidden="true">
+                  Step {toRoman(step)} of III <span className="text-ink-muted">·</span> {STEPS[step - 1].label}
+                </p>
               )}
 
               {notice && step !== 'done' && (

@@ -31,8 +31,8 @@ export function BrandMark({ name = '', className = 'h-10 w-10', onDark = false }
           dominantBaseline="central"
           fill={claret}
           fontFamily="'Libre Caslon Text', Georgia, serif"
-          fontSize={initials.length > 1 ? 25 : 30}
-          letterSpacing="0.5"
+          fontSize={initials.length > 1 ? 21 : 28}
+          letterSpacing="0.3"
         >
           {initials}
         </text>

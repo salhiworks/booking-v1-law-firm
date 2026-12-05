@@ -47,7 +47,7 @@ export default function AdminLogin() {
               <Loader2 size={18} className="animate-spin text-primary" aria-hidden="true" /> Checking access…
             </p>
           ) : adminCheckFailed && user ? (
-            <div role="alert" className="mt-6 rounded-xl border border-danger/30 bg-danger-soft p-4 text-danger">
+            <div role="alert" className="mt-6 rounded-[2px] border border-danger/30 bg-danger-soft p-4 text-danger">
               <p className="font-bold">We couldn’t check your access. Please try again.</p>
               <div className="mt-3 flex gap-2">
                 <button type="button" className="btn-secondary" onClick={recheck}>
@@ -59,7 +59,7 @@ export default function AdminLogin() {
               </div>
             </div>
           ) : signedInNotAdmin ? (
-            <div role="alert" className="mt-6 rounded-xl border border-warn/30 bg-warn-soft p-4 text-ink">
+            <div role="alert" className="mt-6 rounded-[2px] border border-warn/30 bg-warn-soft p-4 text-ink">
               <p className="font-bold">You are signed in, but you are not authorized as an admin.</p>
               <p className="mt-1 text-[14px] text-ink-muted">
                 Signed in as {user.email}. Add this user’s id to the admin_users table in Supabase, then sign in again.
@@ -71,7 +71,7 @@ export default function AdminLogin() {
           ) : (
             <form onSubmit={submit} noValidate className="mt-6 space-y-5">
               {error && (
-                <p role="alert" className="flex gap-2 rounded-xl border border-danger/30 bg-danger-soft px-3.5 py-3 text-[15px] font-bold text-danger">
+                <p role="alert" className="flex gap-2 rounded-[2px] border border-danger/30 bg-danger-soft px-3.5 py-3 text-[15px] font-bold text-danger">
                   <AlertCircle size={18} aria-hidden="true" className="mt-0.5 shrink-0" /> {error}
                 </p>
               )}

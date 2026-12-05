@@ -16,7 +16,7 @@ export function HowItWorks() {
         </h2>
 
         <div className="mt-10 grid grid-cols-1 gap-10 xl:grid-cols-12 xl:gap-12">
-          <ol className="grid grid-cols-1 border-t border-rule md:grid-cols-3 xl:col-span-9">
+          <ol className="grid grid-cols-1 border-t border-rule md:grid-cols-3 xl:col-span-8">
             {COPY.steps.map((s, i) => (
               <li
                 key={s.title}
@@ -27,12 +27,12 @@ export function HowItWorks() {
                   {toRoman(i + 1)}.
                 </p>
                 <h3 className="mt-2 text-[22px] leading-snug">{s.title}</h3>
-                <p className="mt-3 text-[16px] leading-[1.7] text-ink-muted [hyphens:auto]">{s.body}</p>
+                <p className="mt-3 text-[16px] leading-[1.7] text-ink-muted">{s.body}</p>
               </li>
             ))}
           </ol>
 
-          <aside aria-labelledby="confidentiality-title" className="self-start border border-rule p-[5px] xl:col-span-3">
+          <aside aria-labelledby="confidentiality-title" className="self-start border border-rule p-[5px] xl:col-span-4">
             <div className="border border-rule/50 px-5 py-6">
               <h3 id="confidentiality-title" className="eyebrow">
                 A note on confidentiality

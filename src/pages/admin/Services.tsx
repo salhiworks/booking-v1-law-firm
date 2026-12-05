@@ -88,7 +88,7 @@ export default function Services() {
                 <div className="flex flex-wrap items-center gap-2">
                   <p className={`font-display text-[17px] font-medium ${s.is_active ? 'text-ink' : 'text-ink-muted'}`}>{s.name}</p>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-[12px] font-bold ${
+                    className={`rounded-[2px] px-2.5 py-0.5 text-[12px] font-bold ${
                       s.is_active ? 'bg-mint-soft text-mint-ink' : 'bg-[#ECE8DF] text-ink-muted'
                     }`}
                   >
@@ -243,7 +243,7 @@ function ServiceEditor({
     >
       <form id="service-form" onSubmit={submit} noValidate className="space-y-5">
         {formError && (
-          <p role="alert" className="rounded-xl border border-danger/30 bg-danger-soft px-3.5 py-3 text-[15px] font-bold text-danger">
+          <p role="alert" className="rounded-[2px] border border-danger/30 bg-danger-soft px-3.5 py-3 text-[15px] font-bold text-danger">
             {formError}
           </p>
         )}

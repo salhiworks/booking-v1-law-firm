@@ -197,7 +197,7 @@ export default function Appointments() {
                     <Phone size={14} aria-hidden="true" /> {r.phone}
                   </a>
                 </div>
-                {r.notes && <p className="mt-2 rounded-lg bg-band px-3 py-2 text-[14px] text-ink-muted">“{r.notes}”</p>}
+                {r.notes && <p className="mt-2 rounded-[2px] bg-band px-3 py-2 text-[14px] text-ink-muted">“{r.notes}”</p>}
                 <div className="mt-3 border-t border-line pt-3">
                   <RowActions row={r} busy={busyId === r.id} onChange={change} onCancel={setCancelId} onOpen={setOpenId} stretch />
                 </div>
@@ -408,7 +408,7 @@ function DetailsDrawer({
 
         <div className="mt-6 space-y-5 border-t border-line pt-6">
           {error && (
-            <p role="alert" className="rounded-xl border border-danger/30 bg-danger-soft px-3.5 py-3 text-[15px] font-bold text-danger">
+            <p role="alert" className="rounded-[2px] border border-danger/30 bg-danger-soft px-3.5 py-3 text-[15px] font-bold text-danger">
               {error}
             </p>
           )}

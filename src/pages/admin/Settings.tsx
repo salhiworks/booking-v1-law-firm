@@ -170,7 +170,7 @@ export default function Settings() {
               <span className="font-bold text-ink">{form.time_zone}</span>
             </p>
             {form.time_zone === DEFAULT_TIME_ZONE && (
-              <p className="mb-3 rounded-xl border border-warn/30 bg-warn-soft px-3.5 py-2.5 text-[14px] text-ink">
+              <p className="mb-3 rounded-[2px] border border-warn/30 bg-warn-soft px-3.5 py-2.5 text-[14px] text-ink">
                 This is the sample default. Check that it is your firm’s time zone.
               </p>
             )}

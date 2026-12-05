@@ -12,7 +12,6 @@ export function PhotoBand() {
           alt={images.interior.alt}
           width={1600}
           height={640}
-          loading="lazy"
           decoding="async"
           className="block h-[240px] w-full object-cover object-[55%_60%] grayscale sm:h-[340px] lg:h-[460px]"
         />

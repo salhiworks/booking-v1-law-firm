@@ -54,7 +54,7 @@ export function Dialog({
       {open && (
         <div
           className={`flex flex-col bg-white shadow-lift ${
-            drawer ? 'h-full animate-slidein' : 'max-h-[90vh] rounded-2xl animate-fade'
+            drawer ? 'h-full animate-slidein' : 'max-h-[90vh] rounded-[3px] animate-fade'
           }`}
         >
           <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">

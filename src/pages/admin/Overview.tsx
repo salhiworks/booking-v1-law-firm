@@ -63,7 +63,7 @@ export default function Overview() {
       />
 
       {zoneHint && (
-        <p className="mb-6 rounded-xl border border-warn/30 bg-warn-soft px-4 py-3 text-[15px] text-ink">
+        <p className="mb-6 rounded-[2px] border border-warn/30 bg-warn-soft px-4 py-3 text-[15px] text-ink">
           Your time zone is still the sample default (America/New_York).{' '}
           <Link to="/admin/settings" className="font-bold text-primary underline underline-offset-4">
             Check it in Firm settings
@@ -96,7 +96,7 @@ export default function Overview() {
                 </Link>
               </div>
               {stats.pending.length === 0 ? (
-                <p className="mt-4 rounded-xl bg-band px-4 py-3 text-[15px] text-ink-muted">
+                <p className="mt-4 rounded-[2px] bg-band px-4 py-3 text-[15px] text-ink-muted">
                   {rows.length === 0 ? 'No requests yet. Share your booking page link.' : 'You’re all caught up — no requests waiting.'}
                 </p>
               ) : (
@@ -124,7 +124,7 @@ export default function Overview() {
                 Today’s schedule
               </h2>
               {stats.today.length === 0 ? (
-                <p className="mt-4 rounded-xl bg-band px-4 py-3 text-[15px] text-ink-muted">No appointments today.</p>
+                <p className="mt-4 rounded-[2px] bg-band px-4 py-3 text-[15px] text-ink-muted">No appointments today.</p>
               ) : (
                 <ol className="mt-3 divide-y divide-line">
                   {stats.today.map((r) => (

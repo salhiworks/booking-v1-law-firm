@@ -5,7 +5,7 @@ import { isSupabaseConfigured } from '@/lib/supabase'
 export function SetupBanner() {
   if (isSupabaseConfigured || import.meta.env.PROD) return null
   return (
-    <div role="note" className="fixed bottom-4 right-4 z-[80] max-w-sm rounded-2xl border border-warn/30 bg-white p-5 shadow-lift">
+    <div role="note" className="fixed bottom-4 right-4 z-[80] max-w-sm rounded-[3px] border border-warn/30 bg-white p-5 shadow-lift">
       <div className="flex items-start gap-3">
         <AlertTriangle size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-warn" />
         <div className="text-[14px]">
@@ -13,7 +13,7 @@ export function SetupBanner() {
           <p className="mt-1.5 text-ink-muted">
             Create <code className="rounded bg-band px-1 text-ink">.env.local</code> with your two values, then restart the dev server:
           </p>
-          <pre className="mt-2 overflow-x-auto rounded-lg bg-band p-2 text-[12px] text-ink">
+          <pre className="mt-2 overflow-x-auto rounded-[3px] bg-band p-2 text-[12px] text-ink">
             {'VITE_SUPABASE_URL=...\nVITE_SUPABASE_ANON_KEY=...'}
           </pre>
         </div>

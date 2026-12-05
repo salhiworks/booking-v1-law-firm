@@ -25,7 +25,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
             to={to}
             onClick={onNavigate}
             className={({ isActive }) =>
-              `flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-[15px] transition-colors ${
+              `flex min-h-[44px] items-center gap-3 rounded-[2px] px-3 text-[15px] transition-colors ${
                 isActive ? 'bg-primary-tint font-bold text-primary-dark' : 'text-ink-muted hover:bg-band hover:text-ink'
               }`
             }
@@ -50,10 +50,10 @@ function Shell() {
 
   const footer = (
     <div className="space-y-1 border-t border-line pt-4">
-      <a href="/" target="_blank" rel="noreferrer" className="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-[15px] text-ink-muted hover:bg-band hover:text-ink">
+      <a href="/" target="_blank" rel="noreferrer" className="flex min-h-[44px] items-center gap-3 rounded-[2px] px-3 text-[15px] text-ink-muted hover:bg-band hover:text-ink">
         <ExternalLink size={18} aria-hidden="true" /> View website<span className="sr-only"> (opens in a new tab)</span>
       </a>
-      <button type="button" onClick={() => void signOut()} className="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] text-ink-muted hover:bg-band hover:text-ink">
+      <button type="button" onClick={() => void signOut()} className="flex min-h-[44px] w-full items-center gap-3 rounded-[2px] px-3 text-left text-[15px] text-ink-muted hover:bg-band hover:text-ink">
         <LogOut size={18} aria-hidden="true" /> Sign out
       </button>
       {user?.email && <p className="truncate px-3 pt-2 text-[13px] text-ink-muted">Signed in as {user.email}</p>}
