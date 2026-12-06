@@ -47,10 +47,10 @@ export function Hero() {
           </div>
 
           <aside
-            aria-label="Consultations by appointment"
+            aria-label="The office"
             className="border-t border-rule/80 pb-12 pt-8 lg:col-span-4 lg:border-l lg:border-t-0 lg:pb-20 lg:pl-10 lg:pt-16"
           >
-            <p className="eyebrow-claret">Consultations by appointment</p>
+            <p className="eyebrow-claret">The office</p>
             <div className="mt-4 min-h-[60px]">
               {loading ? (
                 <div aria-hidden="true">

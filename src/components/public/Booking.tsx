@@ -13,7 +13,7 @@ import { COPY, SITE } from '@/config'
 import type { Service } from '@/types/database'
 import { DayStrip, type DayOption } from './booking/DayStrip'
 import { SetupNotice } from './booking/SetupNotice'
-import { scrollThenFocus } from '@/lib/scrollFocus'
+import { prefersReducedMotion, scrollThenFocus } from '@/lib/scrollFocus'
 
 type Step = 1 | 2 | 3 | 'done'
 
@@ -154,7 +154,10 @@ export function Booking() {
     setErrors(found)
     const firstBad = (['full_name', 'email', 'phone', 'notes'] as const).find((k) => found[k])
     if (firstBad) {
-      document.getElementById(`bk-${firstBad}`)?.focus()
+      // Focus the first field with a problem; its scroll margin keeps it and its label clear of the sticky header.
+      const el = document.getElementById(`bk-${firstBad}`)
+      el?.focus({ preventScroll: true })
+      el?.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
       return
     }
     setSubmitting(true)
@@ -214,7 +217,7 @@ export function Booking() {
     <section ref={sectionRef} id="book" aria-labelledby="book-title" className="scroll-mt-24">
       <div className="wrap py-16 sm:py-20 lg:py-24">
         <div className="max-w-2xl">
-          <p className="eyebrow-claret">By appointment</p>
+          <p className="eyebrow-claret">Request</p>
           <h2 ref={titleRef} id="book-title" tabIndex={-1} className="mt-3 text-[32px] leading-[1.12] outline-none sm:text-[42px]">
             Request a consultation
           </h2>
@@ -320,7 +323,7 @@ export function Booking() {
                             aria-pressed={on}
                             onClick={() => chooseService(s.id)}
                             className={`flex min-h-[84px] items-start justify-between gap-3 border p-4 text-left transition-colors duration-150 ${
-                              on ? 'border-primary bg-primary-tint ring-1 ring-primary' : 'border-line bg-page hover:border-primary'
+                              on ? 'border-primary bg-primary-tint ring-1 ring-primary' : 'border-[#8A857B] bg-page hover:border-primary'
                             }`}
                           >
                             <span>
@@ -332,11 +335,11 @@ export function Booking() {
                             </span>
                             <span
                               aria-hidden="true"
-                              className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border ${
-                                on ? 'border-primary bg-primary text-page' : 'border-[#8A857B]'
+                              className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
+                                on ? 'border-primary' : 'border-[#8A857B]'
                               }`}
                             >
-                              {on && <Check size={14} strokeWidth={3} />}
+                              {on && <span className="h-2.5 w-2.5 rounded-full bg-primary" />}
                             </span>
                           </button>
                         )
@@ -532,7 +535,7 @@ export function Booking() {
             </div>
 
             <aside className="hidden lg:col-span-4 lg:block" aria-label="Your consultation">
-              <div className="sticky top-28">
+              <div className="sticky top-24">
                 {step === 'done' && receipt ? (
                   <Summary
                     service={receipt.service}
@@ -634,7 +637,7 @@ function TimeGrid({
                     aria-pressed={on}
                     onClick={() => onSelect(m)}
                     className={`tnum min-h-[48px] border text-[16px] transition-colors duration-150 ${
-                      on ? 'border-primary bg-primary font-semibold text-page' : 'border-line bg-page text-ink hover:border-primary'
+                      on ? 'border-primary bg-primary font-semibold text-page' : 'border-[#8A857B] bg-page text-ink hover:border-primary'
                     }`}
                   >
                     {s.label}
@@ -693,7 +696,6 @@ function Summary({
             </div>
           ))}
       </dl>
-      {!compact && <p className="mt-4 text-[14px] text-ink-muted">Pending until the firm confirms it.</p>}
     </div>
   )
 }

@@ -136,10 +136,14 @@ export function useBusiness() {
 
 /** A first meeting for a new client: "Initial Consultation", "First consultation", "New client meeting"… */
 const FIRST_MEETING = /initial|first (consultation|meeting)|new client/i
+const FOLLOW_UP = /follow[- ]?up|existing client/i
 
-/** The Initial Consultation first (the first meeting for a new client), then the rest in the owner's order. */
+/**
+ * The Initial Consultation first (the first meeting for a new client), then the other consultation
+ * types in the owner's order, and a follow-up meeting for existing clients last. The sort is stable.
+ */
 export function sortServices(list: Service[]): Service[] {
-  const rank = (s: Service) => (FIRST_MEETING.test(s.name) ? 0 : 1)
+  const rank = (s: Service) => (FIRST_MEETING.test(s.name) ? 0 : FOLLOW_UP.test(s.name) ? 2 : 1)
   return [...list].sort((a, b) => rank(a) - rank(b))
 }
 

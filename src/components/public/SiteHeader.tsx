@@ -31,7 +31,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-page">
       <div className="wrap flex h-[72px] items-center justify-between gap-4">
-        <a href="#top" className="flex min-w-0 items-center gap-3">
+        <a href="#top" className="flex min-h-[44px] min-w-0 items-center gap-3">
           <BrandMark name={name} className="h-10 w-10" />
           <span className="min-w-0 font-display text-[18px] leading-[1.15] text-ink [overflow-wrap:break-word] sm:text-[21px]">{display}</span>
         </a>

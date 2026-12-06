@@ -22,7 +22,7 @@ export const SITE = {
  */
 export const COPY = {
   headline: 'Consultations on family, estate, business and real estate matters.',
-  deck: 'Choose a consultation type and a time to meet. Each type below shows its length and fee before you request it, and every request stays pending until the firm confirms it.',
+  deck: 'Choose a consultation type and a time to meet. Each type below lists how long the meeting runs and its fee.',
   steps: [
     {
       title: 'Request a time',
@@ -30,7 +30,7 @@ export const COPY = {
     },
     {
       title: 'The firm confirms',
-      body: 'Your request stays pending until the firm confirms the meeting. Before it does, the firm checks for conflicts of interest with the people involved.',
+      body: 'Before it confirms the meeting, the firm checks for conflicts of interest with the people involved.',
     },
     {
       title: 'Meet and discuss your options',

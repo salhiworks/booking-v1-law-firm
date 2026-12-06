@@ -107,6 +107,11 @@
   .input {
     @apply block min-h-[44px] w-full rounded-[2px] border border-[#8A857B] bg-paper px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-soft transition-colors focus:border-primary focus-visible:outline-offset-0;
   }
+  /* A focused field lands clear of the 73 px sticky header with its label in view. */
+  .input {
+    scroll-margin-top: calc(73px + 2.5rem);
+    scroll-margin-bottom: 1rem;
+  }
   .input[aria-invalid='true'] {
     @apply border-danger;
   }

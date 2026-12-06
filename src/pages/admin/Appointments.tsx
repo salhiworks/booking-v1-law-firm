@@ -133,7 +133,7 @@ export default function Appointments() {
                 <tr>
                   <th scope="col" className="px-4 py-3 font-bold">Client</th>
                   <th scope="col" className="px-4 py-3 font-bold">Consultation</th>
-                  <th scope="col" className="px-4 py-3 font-bold">When</th>
+                  <th scope="col" className="min-w-[12rem] px-4 py-3 font-bold">When</th>
                   <th scope="col" className="px-4 py-3 font-bold">Status</th>
                   <th scope="col" className="px-4 py-3 text-right font-bold">Actions</th>
                 </tr>
@@ -151,10 +151,10 @@ export default function Appointments() {
                     </td>
                     <td className="px-4 py-3.5">{r.services?.name ?? 'Service removed'}</td>
                     <td className="tnum px-4 py-3.5">
-                      <p className={r.appointment_date === todayKey ? 'font-bold text-primary' : ''}>
+                      <p className={`whitespace-nowrap ${r.appointment_date === todayKey ? 'font-bold text-primary' : ''}`}>
                         {r.appointment_date === todayKey ? 'Today' : formatDateKey(r.appointment_date, 'withYear')}
                       </p>
-                      <p className="text-[14px] text-ink-muted">
+                      <p className="whitespace-nowrap text-[14px] text-ink-muted">
                         {formatDbTime(r.start_time)} – {formatDbTime(r.end_time)}
                       </p>
                     </td>

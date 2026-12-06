@@ -1,7 +1,7 @@
 import { useBusiness, useBusinessIdentity } from '@/hooks/useBusiness'
 import { businessToday } from '@/lib/businessTime'
 import { mapsHref, telHref } from '@/lib/links'
-import { formatDbTime, WEEK_ORDER, WEEKDAYS } from '@/lib/time'
+import { formatTimeRange, WEEK_ORDER, WEEKDAYS } from '@/lib/time'
 
 /** Hours and location, set like a printed notice in two ruled columns. Everything comes from the database. */
 export function LocationNotice() {
@@ -44,8 +44,8 @@ export function LocationNotice() {
                           {WEEKDAYS[dow]}
                           {today && <span className="smallcaps ml-3 text-[11.5px] font-semibold text-primary">Today</span>}
                         </th>
-                        <td className={`tnum py-3 text-right ${open ? 'text-ink' : 'text-ink-muted'} ${today ? 'font-semibold' : ''}`}>
-                          {open ? `${formatDbTime(h!.start_time)} – ${formatDbTime(h!.end_time)}` : 'Closed'}
+                        <td className={`tnum whitespace-nowrap py-3 text-right text-[15px] min-[360px]:text-[17px] ${open ? 'text-ink' : 'text-ink-muted'} ${today ? 'font-semibold' : ''}`}>
+                          {open ? formatTimeRange(h!.start_time, h!.end_time) : 'Closed'}
                         </td>
                       </tr>
                     )

@@ -37,6 +37,16 @@ export function formatDbTime(time: string | null | undefined): string {
   return formatClock(atMinutes(new Date(2000, 0, 1), m))
 }
 
+/** "9:00 AM" with a no-break space, so a time never splits from its AM/PM. */
+export function formatDbTimeNb(time: string | null | undefined): string {
+  return formatDbTime(time).replace(/\s/g, '\u00A0')
+}
+
+/** "9:00 AM – 5:00 PM" that may wrap only after the dash. */
+export function formatTimeRange(start: string | null | undefined, end: string | null | undefined): string {
+  return `${formatDbTimeNb(start)}\u00A0– ${formatDbTimeNb(end)}`
+}
+
 /** A stored calendar date "2026-12-02" → "Wednesday, December 2" (never via new Date('YYYY-MM-DD')). */
 export function formatDateKey(key: string, style: 'long' | 'short' | 'withYear' = 'long'): string {
   const d = parseDateKey(key)

@@ -53,10 +53,10 @@ export function DayStrip({
           Date
         </p>
         <div className="hidden gap-1 sm:flex">
-          <button type="button" className="btn-quiet h-10 w-10 px-0" aria-label="Earlier dates" onClick={() => nudge(-1)}>
+          <button type="button" className="btn-quiet h-11 w-11 px-0" aria-label="Earlier dates" onClick={() => nudge(-1)}>
             <ChevronLeft size={20} aria-hidden="true" />
           </button>
-          <button type="button" className="btn-quiet h-10 w-10 px-0" aria-label="Later dates" onClick={() => nudge(1)}>
+          <button type="button" className="btn-quiet h-11 w-11 px-0" aria-label="Later dates" onClick={() => nudge(1)}>
             <ChevronRight size={20} aria-hidden="true" />
           </button>
         </div>
@@ -84,7 +84,7 @@ export function DayStrip({
                   ? 'border-primary bg-primary text-page'
                   : none
                     ? 'cursor-not-allowed border-dashed border-line bg-transparent text-ink-soft'
-                    : 'border-line bg-page text-ink hover:border-primary'
+                    : 'border-[#8A857B] bg-page text-ink hover:border-primary'
               }`}
             >
               <span className={`text-[12px] font-semibold uppercase tracking-[0.1em] ${on ? 'text-page' : ''}`}>{wk.format(day)}</span>

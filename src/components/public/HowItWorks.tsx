@@ -10,7 +10,7 @@ export function HowItWorks() {
   return (
     <section id="how" aria-labelledby="how-title" className="scroll-mt-24">
       <div className="wrap py-16 sm:py-20 lg:py-24">
-        <p className="eyebrow-claret">By appointment</p>
+        <p className="eyebrow-claret">The process</p>
         <h2 id="how-title" className="mt-3 text-[32px] leading-[1.12] sm:text-[42px]">
           How a consultation works
         </h2>

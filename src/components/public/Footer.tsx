@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useBusiness, useBusinessIdentity } from '@/hooks/useBusiness'
 import { mapsHref, telHref } from '@/lib/links'
-import { formatDbTime, WEEK_ORDER, WEEKDAYS } from '@/lib/time'
+import { formatTimeRange, WEEK_ORDER, WEEKDAYS } from '@/lib/time'
 import { COPY, SITE } from '@/config'
 import { BrandMark } from './BrandMark'
 
@@ -9,7 +9,7 @@ import { BrandMark } from './BrandMark'
 function hourGroups(hours: ReturnType<typeof useBusiness>['hours']) {
   const rows = WEEK_ORDER.map((d) => {
     const h = hours.find((x) => x.weekday === d)
-    const label = h?.is_open && h.start_time && h.end_time ? `${formatDbTime(h.start_time)} – ${formatDbTime(h.end_time)}` : null
+    const label = h?.is_open && h.start_time && h.end_time ? formatTimeRange(h.start_time, h.end_time) : null
     return { d, label }
   })
   const groups: { from: number; to: number; label: string | null }[] = []
@@ -39,7 +39,7 @@ export function Footer() {
               <p className="font-display text-[22px] leading-normal text-ink">{display}</p>
             </div>
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-ink-muted">
-              Consultations by appointment. Every request stays pending until the firm confirms it.
+              Consultations by appointment.
             </p>
             <a href="#book" className="btn-primary mt-6">
               Request a consultation

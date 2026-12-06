@@ -25,8 +25,7 @@ export function Services() {
               </h2>
             </div>
             <p className="max-w-[34rem] text-[17px] text-ink-muted lg:col-span-5">
-              Each consultation shows its length and fee before you request it. If you are new to the firm and unsure
-              which to choose, begin with the first one listed.
+              If you are new to the firm and unsure which to choose, begin with the first one listed.
             </p>
           </div>
 
