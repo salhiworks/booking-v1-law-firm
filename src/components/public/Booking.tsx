@@ -636,7 +636,7 @@ function TimeGrid({
                     type="button"
                     aria-pressed={on}
                     onClick={() => onSelect(m)}
-                    className={`tnum min-h-[48px] border text-[16px] transition-colors duration-150 ${
+                    className={`tnum min-h-[48px] whitespace-nowrap border px-0.5 text-[14px] transition-colors duration-150 min-[360px]:px-1 min-[360px]:text-[16px] ${
                       on ? 'border-primary bg-primary font-semibold text-page' : 'border-[#8A857B] bg-page text-ink hover:border-primary'
                     }`}
                   >
