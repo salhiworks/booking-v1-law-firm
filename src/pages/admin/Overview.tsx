@@ -8,7 +8,7 @@ import { useToast } from '@/components/ui/Toast'
 import { useAdminBusiness } from '@/hooks/useAdminBusiness'
 import { sortForOwner, useAppointments } from '@/hooks/useAppointments'
 import { supabase } from '@/lib/supabase'
-import { formatDateKey, formatDbTime, toMinutes } from '@/lib/time'
+import { formatDateKey, formatDbTimeNb, toMinutes } from '@/lib/time'
 import type { AppointmentWithService } from '@/types/database'
 
 export default function Overview() {
@@ -106,8 +106,10 @@ export default function Overview() {
                       <div className="min-w-0">
                         <p className="font-bold">{r.full_name}</p>
                         <p className="tnum text-[14px] text-ink-muted">
-                          {r.services?.name} · {r.appointment_date === todayKey ? 'Today' : formatDateKey(r.appointment_date, 'short')},{' '}
-                          {formatDbTime(r.start_time)}
+                          {r.services?.name} ·{' '}
+                          <span className="whitespace-nowrap">
+                            {r.appointment_date === todayKey ? 'Today' : formatDateKey(r.appointment_date, 'short')}, {formatDbTimeNb(r.start_time)}
+                          </span>
                         </p>
                       </div>
                       <button type="button" disabled={busyId === r.id} onClick={() => void confirm(r)} className="btn-primary min-h-[40px] px-4 text-[14px]">
@@ -128,13 +130,16 @@ export default function Overview() {
               ) : (
                 <ol className="mt-3 divide-y divide-line">
                   {stats.today.map((r) => (
-                    <li key={r.id} className="grid grid-cols-[84px_1fr_auto] items-center gap-3 py-3">
-                      <span className="tnum font-display text-[15px] font-medium">{formatDbTime(r.start_time)}</span>
+                    <li key={r.id} className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-x-3 gap-y-1.5 py-3 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto] sm:items-center">
+                      <span className="tnum whitespace-nowrap font-display text-[15px] font-medium">{formatDbTimeNb(r.start_time)}</span>
                       <span className="min-w-0">
-                        <span className="block truncate font-bold">{r.full_name}</span>
-                        <span className="block truncate text-[14px] text-ink-muted">{r.services?.name}</span>
+                        <span className="block break-words font-bold">{r.full_name}</span>
+                        <span className="block break-words text-[14px] text-ink-muted">{r.services?.name}</span>
                       </span>
-                      <StatusBadge status={r.status} />
+                      {/* On phones the status sits under the name, so names and types are never cut off. */}
+                      <span className="col-start-2 sm:col-start-auto">
+                        <StatusBadge status={r.status} />
+                      </span>
                     </li>
                   ))}
                 </ol>

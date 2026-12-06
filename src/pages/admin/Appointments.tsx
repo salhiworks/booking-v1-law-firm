@@ -7,7 +7,7 @@ import { StatusBadge, STATUS_LABEL } from '@/components/ui/StatusBadge'
 import { useToast } from '@/components/ui/Toast'
 import { useAdminBusiness } from '@/hooks/useAdminBusiness'
 import { sortForOwner, useAppointments } from '@/hooks/useAppointments'
-import { formatDateKey, formatDbTime, toDbTime, toMinutes } from '@/lib/time'
+import { formatDateKey, formatDbTimeNb, formatTimeRange, toDbTime, toMinutes } from '@/lib/time'
 import { telHref } from '@/lib/links'
 import type { AppointmentStatus, AppointmentWithService } from '@/types/database'
 
@@ -155,7 +155,7 @@ export default function Appointments() {
                         {r.appointment_date === todayKey ? 'Today' : formatDateKey(r.appointment_date, 'withYear')}
                       </p>
                       <p className="whitespace-nowrap text-[14px] text-ink-muted">
-                        {formatDbTime(r.start_time)} – {formatDbTime(r.end_time)}
+                        {formatTimeRange(r.start_time, r.end_time)}
                       </p>
                     </td>
                     <td className="px-4 py-3.5">
@@ -184,10 +184,10 @@ export default function Appointments() {
                   <StatusBadge status={r.status} />
                 </div>
                 <p className="tnum mt-3 text-[15px]">
-                  <span className={r.appointment_date === todayKey ? 'font-bold text-primary' : 'font-bold'}>
+                  <span className={`whitespace-nowrap ${r.appointment_date === todayKey ? 'font-bold text-primary' : 'font-bold'}`}>
                     {r.appointment_date === todayKey ? 'Today' : formatDateKey(r.appointment_date, 'withYear')}
                   </span>{' '}
-                  · {formatDbTime(r.start_time)} – {formatDbTime(r.end_time)}
+                  · {formatTimeRange(r.start_time, r.end_time)}
                 </p>
                 <div className="mt-1 flex flex-wrap gap-x-4 text-[14px]">
                   <a href={`mailto:${r.email}`} className="inline-flex min-h-[36px] items-center gap-1.5 break-all text-primary">
@@ -212,7 +212,7 @@ export default function Appointments() {
         title="Cancel this appointment?"
         description={
           cancelling
-            ? `${cancelling.full_name} · ${formatDateKey(cancelling.appointment_date)} at ${formatDbTime(cancelling.start_time)}. The time becomes free for other clients. Let the client know yourself — no message is sent.`
+            ? `${cancelling.full_name} · ${formatDateKey(cancelling.appointment_date)} at ${formatDbTimeNb(cancelling.start_time)}. The time becomes free for other clients. Let the client know yourself — no message is sent.`
             : ''
         }
         confirmLabel="Cancel appointment"
@@ -441,7 +441,7 @@ function DetailsDrawer({
               </div>
             </div>
             <p className="field-hint">
-              Ends {formatDbTime(toDbTime(toMinutes(time || row.start_time) + duration))} ({duration} min). As the owner you can book
+              Ends {formatDbTimeNb(toDbTime(toMinutes(time || row.start_time) + duration))} ({duration} min). As the owner you can book
               outside opening hours; overlapping bookings are refused.
             </p>
           </fieldset>
