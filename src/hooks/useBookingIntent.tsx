@@ -21,12 +21,8 @@ const Ctx = createContext<IntentState | undefined>(undefined)
 export function BookingIntentProvider({ children }: { children: ReactNode }) {
   const [intent, setIntent] = useState<BookingIntent | null>(null)
   const requestBooking = useCallback((i: Omit<BookingIntent, 'nonce'>) => {
+    // The booking form scrolls itself into view and moves focus when it receives the request.
     setIntent((prev) => ({ ...i, nonce: (prev?.nonce ?? 0) + 1 }))
-    const el = document.getElementById('book')
-    if (el) {
-      const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
-    }
   }, [])
   const value = useMemo(() => ({ intent, requestBooking }), [intent, requestBooking])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>

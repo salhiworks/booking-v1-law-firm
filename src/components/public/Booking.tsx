@@ -13,6 +13,7 @@ import { COPY, SITE } from '@/config'
 import type { Service } from '@/types/database'
 import { DayStrip, type DayOption } from './booking/DayStrip'
 import { SetupNotice } from './booking/SetupNotice'
+import { scrollThenFocus } from '@/lib/scrollFocus'
 
 type Step = 1 | 2 | 3 | 'done'
 
@@ -49,10 +50,13 @@ export function Booking() {
   const [notice, setNotice] = useState<string | null>(null)
   const [receipt, setReceipt] = useState<Receipt | null>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const sectionRef = useRef<HTMLElement>(null)
   const cardRef = useRef<HTMLDivElement>(null)
-  const moveFocus = useRef(false)
-  // Set only by the visitor's own step changes (Continue, Back, Request): bring the new step into view.
-  const scrollToStep = useRef(false)
+  // Set only by the visitor's own actions (a step change, "Book", the hero button) — never on first load.
+  // 'step': bring the step card into view and focus its heading; 'section': the whole form and its title.
+  const pendingFocus = useRef<'step' | 'section' | null>(null)
+  const [focusTick, setFocusTick] = useState(0)
 
   const service = services.find((s) => s.id === serviceId) ?? null
 
@@ -103,30 +107,28 @@ export function Booking() {
       setDay(intent.date ?? null)
       setStartMin(intent.startMinutes ?? null)
       setStep(intent.startMinutes !== undefined ? 3 : 2)
+      pendingFocus.current = 'step'
     } else {
       setStep(serviceId ? step : 1)
+      pendingFocus.current = 'section'
     }
-    moveFocus.current = true
+    setFocusTick((t) => t + 1)
     // Only react to a new request.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [intent?.nonce])
 
-  // Move focus to the new step's heading so keyboard and screen-reader users follow along.
+  // Scroll, then move focus to the new heading so keyboard and screen-reader users follow along.
   useEffect(() => {
-    if (moveFocus.current) {
-      moveFocus.current = false
-      if (scrollToStep.current) {
-        scrollToStep.current = false
-        const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-        cardRef.current?.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
-      }
-      headingRef.current?.focus({ preventScroll: true })
-    }
-  }, [step])
+    const kind = pendingFocus.current
+    if (!kind) return
+    pendingFocus.current = null
+    if (kind === 'step' && cardRef.current) scrollThenFocus(cardRef.current, headingRef.current)
+    else scrollThenFocus(sectionRef.current, titleRef.current)
+  }, [focusTick])
 
   const go = (s: Step) => {
-    moveFocus.current = true
-    scrollToStep.current = true
+    pendingFocus.current = 'step'
+    setFocusTick((t) => t + 1)
     setStep(s)
   }
 
@@ -209,11 +211,11 @@ export function Booking() {
   const price = service ? formatFee(service.price) : null
 
   return (
-    <section id="book" aria-labelledby="book-title" className="scroll-mt-24">
+    <section ref={sectionRef} id="book" aria-labelledby="book-title" className="scroll-mt-24">
       <div className="wrap py-16 sm:py-20 lg:py-24">
         <div className="max-w-2xl">
           <p className="eyebrow-claret">By appointment</p>
-          <h2 id="book-title" className="mt-3 text-[32px] leading-[1.12] sm:text-[42px]">
+          <h2 ref={titleRef} id="book-title" tabIndex={-1} className="mt-3 text-[32px] leading-[1.12] outline-none sm:text-[42px]">
             Request a consultation
           </h2>
           <p className="mt-4 text-[17px] text-ink-muted">
@@ -331,7 +333,7 @@ export function Booking() {
                             <span
                               aria-hidden="true"
                               className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border ${
-                                on ? 'border-primary bg-primary text-page' : 'border-[#A8A399]'
+                                on ? 'border-primary bg-primary text-page' : 'border-[#8A857B]'
                               }`}
                             >
                               {on && <Check size={14} strokeWidth={3} />}

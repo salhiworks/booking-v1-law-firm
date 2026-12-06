@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { dateKey } from '@/lib/businessTime'
 import { SITE } from '@/config'
+import { prefersReducedMotion } from '@/lib/scrollFocus'
 
 export interface DayOption {
   day: Date
@@ -29,8 +30,15 @@ export function DayStrip({
   // Keep the chosen day in view (for example after "Request this time" in the hero).
   useEffect(() => {
     if (!selected) return
-    const el = scroller.current?.querySelector<HTMLElement>(`[data-day="${selected}"]`)
-    el?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    // Scroll only the strip itself, sideways — never the page, so a page scroll in progress isn't interrupted.
+    const box = scroller.current
+    const el = box?.querySelector<HTMLElement>(`[data-day="${selected}"]`)
+    if (!box || !el) return
+    const b = box.getBoundingClientRect()
+    const r = el.getBoundingClientRect()
+    if (r.left >= b.left && r.right <= b.right) return
+    const left = box.scrollLeft + (r.left < b.left ? r.left - b.left - 8 : r.right - b.right + 8)
+    box.scrollTo({ left, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
   }, [selected])
 
   const nudge = (dir: 1 | -1) => {

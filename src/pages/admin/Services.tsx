@@ -305,7 +305,7 @@ function ServiceEditor({
         <label className="flex min-h-[44px] cursor-pointer items-center gap-3">
           <input
             type="checkbox"
-            className="h-5 w-5 rounded border-[#A8A399] accent-[#6B1E2E]"
+            className="h-5 w-5 rounded border-[#8A857B] accent-[#6B1E2E]"
             checked={d.is_active}
             onChange={(e) => setD({ ...d, is_active: e.target.checked })}
           />

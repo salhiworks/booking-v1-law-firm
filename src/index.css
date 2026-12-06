@@ -105,7 +105,7 @@
     @apply mt-1.5 text-[14px] font-semibold leading-snug text-danger;
   }
   .input {
-    @apply block min-h-[44px] w-full rounded-[2px] border border-[#A8A399] bg-paper px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-soft transition-colors focus:border-primary focus-visible:outline-offset-0;
+    @apply block min-h-[44px] w-full rounded-[2px] border border-[#8A857B] bg-paper px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-soft transition-colors focus:border-primary focus-visible:outline-offset-0;
   }
   .input[aria-invalid='true'] {
     @apply border-danger;

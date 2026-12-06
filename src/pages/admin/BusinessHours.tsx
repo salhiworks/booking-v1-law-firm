@@ -133,7 +133,7 @@ export default function BusinessHours() {
                     onClick={() => set(r.weekday, { is_open: !r.is_open })}
                     className="flex min-h-[44px] items-center gap-2.5 rounded-full px-1"
                   >
-                    <span className={`relative h-7 w-12 rounded-full transition-colors ${r.is_open ? 'bg-primary' : 'bg-[#9A9488]'}`} aria-hidden="true">
+                    <span className={`relative h-7 w-12 rounded-full transition-colors ${r.is_open ? 'bg-primary' : 'bg-[#8A857B]'}`} aria-hidden="true">
                       <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${r.is_open ? 'left-6' : 'left-1'}`} />
                     </span>
                     <span className="w-14 text-left text-[14px] text-ink-muted" aria-hidden="true">
